@@ -1,7 +1,7 @@
-import styled from 'styled-components';
-import { Icon } from '../../../../components';
-import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
+import { Icon } from '../../../../components';
+import styled from 'styled-components';
 
 const PostCardContainer = ({
 	className,
@@ -48,7 +48,7 @@ export const PostCard = styled(PostCardContainer)`
 	flex-direction: column;
 	width: 280px;
 	margin: 20px;
-	border: 1px solid black;
+	border: 1px solid #000;
 
 	& img {
 		display: block;
@@ -57,7 +57,7 @@ export const PostCard = styled(PostCardContainer)`
 
 	& .post-card-footer {
 		padding: 5px;
-		border-top: 1px solid black;
+		border-top: 1px solid #000;
 	}
 
 	& h4 {

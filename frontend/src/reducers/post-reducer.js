@@ -1,6 +1,6 @@
 import { ACTION_TYPE } from '../actions';
 
-export const initialPostState = {
+const initialPostState = {
 	id: '',
 	title: '',
 	imageUrl: '',
@@ -14,14 +14,15 @@ export const postReducer = (state = initialPostState, action) => {
 		case ACTION_TYPE.ADD_COMMENT:
 			return {
 				...state,
-				comments: [...state.comments, action.payload],
+				comments: [
+					...state.comments,
+					action.payload
+				]
 			};
 		case ACTION_TYPE.REMOVE_COMMENT:
 			return {
 				...state,
-				comments: state.comments.filter(
-					(comment) => comment.id !== action.payload,
-				),
+				comments: state.comments.filter(comment => comment.id !== action.payload),
 			};
 		case ACTION_TYPE.SET_POST_DATA:
 			return {

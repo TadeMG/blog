@@ -1,6 +1,6 @@
-import styled from 'styled-components';
-import { Button } from '../../../../components';
 import PropTypes from 'prop-types';
+import { Button } from '../../../../components';
+import styled from 'styled-components';
 
 const PaginationContainer = ({ className, page, lastPage, setPage }) => {
 	return (
@@ -37,13 +37,13 @@ export const Pagination = styled(PaginationContainer)`
 
 	& .current-page {
 		width: 100%;
-		height: 32;
-		margin: 0 5px;
+		height: 32px;
+		margin: 0px 5px;
 		font-size: 18px;
 		font-weight: 500;
 		line-height: 26px;
 		text-align: center;
-		border: 1px solid black;
+		border: 1px solid #000;
 	}
 `;
 

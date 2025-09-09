@@ -1,6 +1,6 @@
-import styled from 'styled-components';
-import { H2 } from '..';
+import { H2 } from '../h2/h2';
 import { PROP_TYPE } from '../../constants';
+import styled from 'styled-components';
 
 const Div = styled.div`
 	display: flex;

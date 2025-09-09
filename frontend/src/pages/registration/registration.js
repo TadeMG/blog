@@ -1,16 +1,16 @@
-import { yupResolver } from '@hookform/resolvers/yup';
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Navigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
-import { useState } from 'react';
-import styled from 'styled-components';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { AuthFormError, Button, H2, Input } from '../../components';
-import { Navigate } from 'react-router-dom';
+import { useResetForm } from '../../hooks';
 import { setUser } from '../../actions';
-import { useDispatch, useSelector } from 'react-redux';
 import { selectUserRole } from '../../selectors';
 import { ROLE } from '../../constants';
-import { useResetForm } from '../../hooks';
-import { request } from '../../utils';
+import styled from 'styled-components';
+import { request } from '../../utils/request';
 
 const regFormSchema = yup.object().shape({
 	login: yup
@@ -26,7 +26,7 @@ const regFormSchema = yup.object().shape({
 			/^[\w#%]+$/,
 			'Неверно заполнен пароль. Допускаются буквы, цифры и знаки # %',
 		)
-		.min(3, 'Неверно заполнен пароль. Минимум 6 символов')
+		.min(6, 'Неверно заполнен пароль. Минимум 6 символов')
 		.max(30, 'Неверно заполнен пароль. Максимум 30 символов'),
 	passcheck: yup
 		.string()
@@ -84,7 +84,9 @@ const RegistrationContainer = ({ className }) => {
 				<Input
 					type="text"
 					placeholder="Логин..."
-					{...register('login', { onChange: () => setServerError(null) })}
+					{...register('login', {
+						onChange: () => setServerError(null),
+					})}
 				/>
 				<Input
 					type="password"
@@ -111,11 +113,12 @@ const RegistrationContainer = ({ className }) => {
 
 export const Registration = styled(RegistrationContainer)`
 	display: flex;
-	align-items: center;
 	flex-direction: column;
+	align-items: center;
 
 	& > form {
 		display: flex;
 		flex-direction: column;
+		width: 260px;
 	}
 `;

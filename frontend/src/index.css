@@ -1,4 +1,4 @@
-@import url('/src/fonts/font-awesome.css');
+@import url('fonts/font-awesome.css');
 
 * {
 	box-sizing: border-box;
@@ -20,7 +20,7 @@ body,
 }
 
 a {
-	color: black;
+	color: #000;
 	text-decoration: none;
 }
 

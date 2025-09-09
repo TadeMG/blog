@@ -1,11 +1,11 @@
 import { createStore, combineReducers, applyMiddleware, compose } from 'redux';
-import { thunk } from 'redux-thunk';
+import thunk from 'redux-thunk';
 import {
+	appReducer,
 	userReducer,
 	usersReducer,
 	postReducer,
 	postsReducer,
-	appReducer,
 } from './reducers';
 
 const reducer = combineReducers({

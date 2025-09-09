@@ -1,16 +1,16 @@
-import { yupResolver } from '@hookform/resolvers/yup';
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, Navigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
-import { useState } from 'react';
-import styled from 'styled-components';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { AuthFormError, Button, H2, Input } from '../../components';
-import { Link, Navigate } from 'react-router-dom';
-import { setUser } from '../../actions';
-import { useDispatch, useSelector } from 'react-redux';
-import { selectUserRole } from '../../selectors';
-import { ROLE } from '../../constants';
 import { useResetForm } from '../../hooks';
-import { request } from '../../utils';
+import { setUser } from '../../actions';
+import { selectUserRole } from '../../selectors';
+import styled from 'styled-components';
+import { ROLE } from '../../constants';
+import { request } from '../../utils/request';
 
 const authFormSchema = yup.object().shape({
 	login: yup
@@ -26,7 +26,7 @@ const authFormSchema = yup.object().shape({
 			/^[\w#%]+$/,
 			'Неверно заполнен пароль. Допускаются буквы, цифры и знаки # %',
 		)
-		.min(3, 'Неверно заполнен пароль. Минимум 6 символов')
+		.min(6, 'Неверно заполнен пароль. Минимум 6 символов')
 		.max(30, 'Неверно заполнен пароль. Максимум 30 символов'),
 });
 
@@ -85,7 +85,9 @@ const AuthorizationContainer = ({ className }) => {
 				<Input
 					type="text"
 					placeholder="Логин..."
-					{...register('login', { onChange: () => setServerError(null) })}
+					{...register('login', {
+						onChange: () => setServerError(null),
+					})}
 				/>
 				<Input
 					type="password"
@@ -106,11 +108,12 @@ const AuthorizationContainer = ({ className }) => {
 
 export const Authorization = styled(AuthorizationContainer)`
 	display: flex;
-	align-items: center;
 	flex-direction: column;
+	align-items: center;
 
 	& > form {
 		display: flex;
 		flex-direction: column;
+		width: 260px;
 	}
 `;

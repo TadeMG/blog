@@ -16,11 +16,11 @@ export const Button = styled(ButtonContainer)`
 	font-size: 18px;
 	width: ${({ width = '100%' }) => width};
 	height: 32px;
-	border: 1px solid black;
-	background-color: #eee;
+	border: 1px solid rgb(0, 0, 0);
+	background-color: rgb(238, 238, 238);
 
 	&:hover {
-		cursor: ${({ disabled }) => (disabled ? 'defualt' : 'pointer')};
+		cursor: ${({ disabled }) => (disabled ? 'default' : 'pointer')};
 	}
 `;
 

@@ -1,11 +1,11 @@
-import { Route, Routes } from 'react-router-dom';
-import styled from 'styled-components';
-import { Header, Footer, Modal, Error } from './components';
-import { Authorization, Registration, Users, Post, Main } from './pages';
 import { useLayoutEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
+import { Error, Header, Footer, Modal } from './components';
+import { Authorization, Main, Post, Registration, Users } from './pages';
 import { setUser } from './actions';
 import { ERROR } from './constants';
+import styled from 'styled-components';
 
 const AppColumn = styled.div`
 	display: flex;
@@ -19,7 +19,7 @@ const AppColumn = styled.div`
 `;
 
 const Page = styled.div`
-	padding: 120px 0 120px;
+	padding: 120px 0 20px;
 `;
 
 export const Blog = () => {
@@ -34,7 +34,12 @@ export const Blog = () => {
 
 		const currentUserData = JSON.parse(currentUserDataJSON);
 
-		dispatch(setUser({ ...currentUserData, roleId: Number(currentUserData.roleId) }));
+		dispatch(
+			setUser({
+				...currentUserData,
+				roleId: Number(currentUserData.roleId),
+			}),
+		);
 	}, [dispatch]);
 
 	return (

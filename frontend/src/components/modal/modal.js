@@ -1,12 +1,12 @@
-import styled from 'styled-components';
-import { Button } from '../button/button';
 import { useSelector } from 'react-redux';
+import { Button } from '../button/button';
 import {
 	selectModalIsOpen,
 	selectModalOnCancel,
 	selectModalOnConfirm,
 	selectModalText,
 } from '../../selectors';
+import styled from 'styled-components';
 
 const ModalContainer = ({ className }) => {
 	const isOpen = useSelector(selectModalIsOpen);
@@ -40,8 +40,8 @@ export const Modal = styled(ModalContainer)`
 	position: fixed;
 	top: 0;
 	right: 0;
-	left: 0;
 	bottom: 0;
+	left: 0;
 	z-index: 20;
 
 	& .overlay {
@@ -53,15 +53,15 @@ export const Modal = styled(ModalContainer)`
 
 	& .box {
 		position: relative;
-		width: 400px;
-		margin: 0 auto;
-		background-color: #fff;
-		border: 3px solid black;
-		padding: 20px;
-		text-align: center;
-		z-index: 30;
 		top: 50%;
 		transform: translate(0, -50%);
+		width: 400px;
+		margin: 0 auto;
+		padding: 0 20px 20px;
+		text-align: center;
+		background-color: #fff;
+		border: 3px solid #000;
+		z-index: 30;
 	}
 
 	& .buttons {

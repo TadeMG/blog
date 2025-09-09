@@ -1,10 +1,10 @@
-import styled from 'styled-components';
-import { Icon } from '../../../../components';
-import { TableRow } from '../table-row/table-row';
 import { useState } from 'react';
 import PropTypes from 'prop-types';
+import { Icon } from '../../../../components';
+import { TableRow } from '../table-row/table-row';
 import { PROP_TYPE } from '../../../../constants';
-import { request } from '../../../../utils';
+import styled from 'styled-components';
+import { request } from '../../../../utils/request';
 
 const UserRowContainer = ({
 	className,
@@ -31,7 +31,7 @@ const UserRowContainer = ({
 	const isSaveButtonDisabled = selectedRoleId === initialRoleId;
 
 	return (
-		<div className={className} key={id}>
+		<div className={className}>
 			<TableRow border={true}>
 				<div className="login-column">{login}</div>
 				<div className="registered-at-column">{registeredAt}</div>

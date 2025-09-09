@@ -1,7 +1,7 @@
-import styled from 'styled-components';
+import { useNavigate } from 'react-router-dom';
 import { H2, Icon } from '../../../../components';
 import { SpecialPanel } from '../special-panel/special-panel';
-import { useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
 import { PROP_TYPE } from '../../../../constants';
 
 const PostContentContainer = ({
@@ -21,8 +21,8 @@ const PostContentContainer = ({
 				editButton={
 					<Icon
 						id="fa-pencil-square-o"
-						margin="0 10px 0 0"
 						size="21px"
+						margin="0 10px 0 0"
 						onClick={() => navigate(`/post/${id}/edit`)}
 					/>
 				}

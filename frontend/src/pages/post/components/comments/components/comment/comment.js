@@ -1,12 +1,12 @@
-import styled from 'styled-components';
-import { Icon } from '../../../../../../components';
-import { useDispatch, useSelector } from 'react-redux';
-import { CLOSE_MODAL, openModal, removeCommentAsync } from '../../../../../../actions';
-import { ROLE } from '../../../../../../constants';
-import { selectUserRole } from '../../../../../../selectors';
 import PropTypes from 'prop-types';
+import { useDispatch, useSelector } from 'react-redux';
+import { Icon } from '../../../../../../components';
+import { openModal, CLOSE_MODAL, removeCommentAsync } from '../../../../../../actions';
+import { selectUserRole } from '../../../../../../selectors';
+import { ROLE } from '../../../../../../constants';
+import styled from 'styled-components';
 
-const CommentContainer = ({ className, id, postId, author, publishedAt, content }) => {
+const CommentComtainer = ({ className, postId, id, author, publishedAt, content }) => {
 	const dispatch = useDispatch();
 	const userRole = useSelector(selectUserRole);
 
@@ -33,8 +33,9 @@ const CommentContainer = ({ className, id, postId, author, publishedAt, content 
 						<Icon
 							inactive={true}
 							id="fa-user-circle-o"
-							margin="0 10px 0 0"
 							size="18px"
+							margin="0 10px 0 0"
+							onClick={() => {}}
 						/>
 						{author}
 					</div>
@@ -42,8 +43,9 @@ const CommentContainer = ({ className, id, postId, author, publishedAt, content 
 						<Icon
 							inactive={true}
 							id="fa-calendar-o"
-							margin="0 10px 0 0"
 							size="18px"
+							margin="0 10px 0 0"
+							onClick={() => {}}
 						/>
 						{publishedAt}
 					</div>
@@ -53,18 +55,16 @@ const CommentContainer = ({ className, id, postId, author, publishedAt, content 
 			{isAdminOrModerator && (
 				<Icon
 					id="fa-trash-o"
-					margin="0 0 0 10px"
 					size="21px"
-					onClick={() => {
-						onCommentRemove(id);
-					}}
+					margin="0 0 0 10px"
+					onClick={() => onCommentRemove(id)}
 				/>
 			)}
 		</div>
 	);
 };
 
-export const Comment = styled(CommentContainer)`
+export const Comment = styled(CommentComtainer)`
 	display: flex;
 	width: 100%;
 	margin-top: 10px;
@@ -90,9 +90,9 @@ export const Comment = styled(CommentContainer)`
 `;
 
 Comment.propTypes = {
-	id: PropTypes.string.isRequired,
 	postId: PropTypes.string.isRequired,
+	id: PropTypes.number.isRequired,
 	author: PropTypes.string.isRequired,
-	publishedAt: PropTypes.string.isRequired,
 	content: PropTypes.string.isRequired,
+	publishedAt: PropTypes.string.isRequired,
 };

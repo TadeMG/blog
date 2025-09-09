@@ -1,16 +1,16 @@
-import styled from 'styled-components';
-import { Icon, Input } from '../../../../components';
 import PropTypes from 'prop-types';
+import { Icon, Input } from '../../../../components';
+import styled from 'styled-components';
 
 const SearchContainer = ({ className, searchPhrase, onChange }) => {
 	return (
 		<div className={className}>
 			<Input
 				value={searchPhrase}
-				placeholder="Поиск по загаловкам..."
+				placeholder="Поиск по заголовкам..."
 				onChange={onChange}
 			/>
-			<Icon inactive={true} id="fa-search" size="18px" />
+			<Icon inactive={true} id="fa-search" size="21px" />
 		</div>
 	);
 };

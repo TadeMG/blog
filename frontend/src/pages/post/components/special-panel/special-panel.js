@@ -1,12 +1,12 @@
-import styled from 'styled-components';
-import { Icon } from '../../../../components';
-import { useDispatch, useSelector } from 'react-redux';
-import { CLOSE_MODAL, openModal, removePostAsync } from '../../../../actions';
-import { useNavigate } from 'react-router-dom';
-import { checkAccess } from '../../../../utils';
-import { ROLE } from '../../../../constants';
-import { selectUserRole } from '../../../../selectors';
 import PropTypes from 'prop-types';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { CLOSE_MODAL, openModal, removePostAsync } from '../../../../actions';
+import { Icon } from '../../../../components';
+import { checkAccess } from '../../../../utils';
+import { selectUserRole } from '../../../../selectors';
+import { ROLE } from '../../../../constants';
+import styled from 'styled-components';
 
 const SpecialPanelContainer = ({ className, id, publishedAt, editButton }) => {
 	const dispatch = useDispatch();
@@ -18,7 +18,9 @@ const SpecialPanelContainer = ({ className, id, publishedAt, editButton }) => {
 			openModal({
 				text: 'Удалить статью?',
 				onConfirm: () => {
-					dispatch(removePostAsync(id)).then(() => navigate('/'));
+					dispatch(removePostAsync(id)).then(() => {
+						navigate('/');
+					});
 					dispatch(CLOSE_MODAL);
 				},
 				onCancel: () => dispatch(CLOSE_MODAL),
@@ -43,7 +45,7 @@ const SpecialPanelContainer = ({ className, id, publishedAt, editButton }) => {
 			</div>
 			{isAdmin && (
 				<div className="buttons">
-					{editButton}{' '}
+					{editButton}
 					{publishedAt && (
 						<Icon
 							id="fa-trash-o"

@@ -1,17 +1,17 @@
 import { useState } from 'react';
-import styled from 'styled-components';
+import PropTypes from 'prop-types';
+import { useDispatch, useSelector } from 'react-redux';
 import { Icon } from '../../../../components';
 import { Comment } from './components';
-import { useDispatch, useSelector } from 'react-redux';
 import { selectUserRole } from '../../../../selectors';
 import { addCommentAsync } from '../../../../actions';
 import { PROP_TYPE, ROLE } from '../../../../constants';
-import PropTypes from 'prop-types';
+import styled from 'styled-components';
 
 const CommentsContainer = ({ className, comments, postId }) => {
 	const [newComment, setNewComment] = useState('');
-	const dispatch = useDispatch();
 	const userRole = useSelector(selectUserRole);
+	const dispatch = useDispatch();
 
 	const onNewCommentAdd = (postId, content) => {
 		dispatch(addCommentAsync(postId, content));
@@ -25,6 +25,7 @@ const CommentsContainer = ({ className, comments, postId }) => {
 			{!isGuest && (
 				<div className="new-comment">
 					<textarea
+						name="comment"
 						value={newComment}
 						placeholder="Комментарий..."
 						onChange={({ target }) => setNewComment(target.value)}
@@ -37,7 +38,6 @@ const CommentsContainer = ({ className, comments, postId }) => {
 					/>
 				</div>
 			)}
-
 			<div className="comments">
 				{comments.map(({ id, author, content, publishedAt }) => (
 					<Comment
@@ -73,6 +73,6 @@ export const Comments = styled(CommentsContainer)`
 `;
 
 Comments.propTypes = {
-	comments: PropTypes.arrayOf(PROP_TYPE.COMMENT),
+	comments: PropTypes.arrayOf(PROP_TYPE.COMMENT).isRequired,
 	postId: PropTypes.string.isRequired,
 };

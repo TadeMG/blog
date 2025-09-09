@@ -1,13 +1,12 @@
-import styled from 'styled-components';
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { PostContent, Comments, PostForm } from './components';
 import { useMatch, useParams } from 'react-router-dom';
-import { loadPostAsync, RESET_POST_DATA } from '../../actions';
-import { selectPost } from '../../selectors';
-import { initialPostState } from '../../reducers';
+import { useDispatch, useSelector } from 'react-redux';
+import { Comments, PostContent, PostForm } from './components';
 import { Error, PrivateContent } from '../../components';
+import { RESET_POST_DATA, loadPostAsync } from '../../actions';
+import { selectPost } from '../../selectors';
 import { ROLE } from '../../constants';
+import styled from 'styled-components';
 
 const PostContainer = ({ className }) => {
 	const [error, setError] = useState(null);
@@ -47,7 +46,7 @@ const PostContainer = ({ className }) => {
 			</PrivateContent>
 		) : (
 			<div className={className}>
-				<PostContent post={isCreating ? initialPostState : post} />
+				<PostContent post={post} />
 				<Comments comments={post.comments} postId={post.id} />
 			</div>
 		);
